@@ -1,5 +1,5 @@
 from unittest import TestCase, main
-from idnumbers import FailureReason, failure_reason
+from idnumbers import FailureReason, failure_reason, registry
 from idnumbers.nationalid import DEU
 from idnumbers.nationalid.deu.tax_number import BERLIN_A, BERLIN_B
 
@@ -261,6 +261,31 @@ class TestDEUTaxNumberValidation(TestCase):
         for office in offices:
             with self.subTest(office=office):
                 self.assertIsNotNone(DEU.TaxNumber.METADATA.regexp.match(office + "081508154"))
+
+
+class TestDEUTIN(TestCase):
+    def test_tin_namespace(self):
+        self.assertIs(DEU.TIN.individual, DEU.TaxID)
+        self.assertIs(DEU.TIN.entity, DEU.TaxNumber)
+
+        # Public test vectors from ELSTER tables 2-1 and 4-1, respectively.
+        self.assertTrue(DEU.TIN.individual.validate("86095742719"))
+        self.assertTrue(DEU.TIN.entity.validate("9198081508152"))
+        self.assertFalse(DEU.TIN.individual.validate("86095742710"))
+        self.assertFalse(DEU.TIN.entity.validate("9198081508153"))
+        self.assertFalse(DEU.TIN.individual.validate("9198081508152"))
+        self.assertFalse(DEU.TIN.entity.validate("86095742719"))
+        self.assertFalse(DEU.TIN.entity.validate("198/815/08152"))
+        # The BZSt FAQ's example W-IdNr is not a Steuernummer.
+        self.assertFalse(DEU.TIN.entity.validate("DE123456789-00001"))
+
+    def test_tin_does_not_change_registry_primary(self):
+        self.assertIs(DEU.NationalID.METADATA.alias_of, DEU.TaxID)
+        entry = registry.get_country("DEU")
+        assert entry is not None
+        self.assertIs(entry.national_id, DEU.NationalID)
+        self.assertIs(registry.get_validator("DEU"), DEU.NationalID)
+        self.assertNotIn(DEU.TIN, entry.id_types)
 
 
 if __name__ == "__main__":

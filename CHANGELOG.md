@@ -4,6 +4,14 @@ These changelog notes follow [Keep a Changelog](https://keepachangelog.com/en/1.
 
 Releases before 1.12.0 are listed on the [GitHub releases page](https://github.com/identique/idnumbers/releases).
 
+## Unreleased
+
+### Added
+
+- **DEU** TIN namespace ([#262](https://github.com/identique/idnumbers/issues/262)): expose the existing `TaxID`
+  as `TIN.individual` and `TaxNumber` (13-digit ELSTER Steuernummer) as `TIN.entity`. The W-IdNr is not supported;
+  validation and the `NationalID` mapping are unchanged.
+
 ## 1.24.0 (2026-11-13)
 
 ### Added
