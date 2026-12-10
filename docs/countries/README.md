@@ -35,7 +35,7 @@ not personal data or proof of issuance. Each snippet runs independently.
 | [Spain (ESP)](ESP.md) | ES | DNI | 1 |
 | [Estonia (EST)](EST.md) | EE | PersonalID | 1 |
 | [Finland (FIN)](FIN.md) | FI | PersonalIdentityCode | 1 |
-| [France (FRA)](FRA.md) | FR | INSEE | 1 |
+| [France (FRA)](FRA.md) | FR | INSEE | 2 |
 | [United Kingdom (GBR)](GBR.md) | GB | NationalInsuranceNumber | 1 |
 | [Georgia (GEO)](GEO.md) | GE | PersonalNumber | 1 |
 | [Greece (GRC)](GRC.md) | GR | IdentityCard | 3 |

@@ -626,6 +626,21 @@
     "birthdate": null,
     "birthdate_note": "No full calendar date encoded or validated."
   },
+  "idnumbers.nationalid.fra.tax_id.TaxIDNumber": {
+    "valid": "0123456789211",
+    "length": [
+      "012345678921",
+      "01234567892110"
+    ],
+    "format": "4123456789032",
+    "checksum": {
+      "input": "0123456789212",
+      "reason": "checksum_mismatch"
+    },
+    "checksum_note": "Definite mismatch.",
+    "birthdate": null,
+    "birthdate_note": "No full calendar date encoded or validated."
+  },
   "idnumbers.nationalid.gbr.national_insurance.NationalInsuranceNumber": {
     "valid": "AB123456C",
     "length": [

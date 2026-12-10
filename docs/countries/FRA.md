@@ -46,3 +46,39 @@ assert INSEE.validate(number)
 info = INSEE.parse(number)
 assert info is not None
 ```
+
+## TaxIDNumber
+
+[Source](../../idnumbers/nationalid/fra/tax_id.py) · [API](https://identique.github.io/idnumbers/idnumbers.nationalid.fra.tax_id.TaxIDNumber.html)
+
+| METADATA field | Value |
+| --- | --- |
+| alias_of | <code>None</code> |
+| checksum | <code>True</code> |
+| checksum_algorithm | <code>Mod 511 (first ten digits modulo 511, written as a three-digit key)</code> |
+| country_name | <code>France</code> |
+| deprecated | <code>False</code> |
+| display_format | <code>{0123}#########CCC</code> |
+| example | <code>0123456789211</code> |
+| id_type | <code>Tax Identification Number</code> |
+| iso3166_alpha2 | <code>FR</code> |
+| links | <code>[&#x27;https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/tiers_declarants/spi/algorithme_spi.pdf&#x27;, &#x27;https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/france-tin.pdf&#x27;]</code> |
+| masks | <code>(&#x27;#############&#x27;,)</code> |
+| max_length | <code>13</code> |
+| min_length | <code>13</code> |
+| names | <code>[&#x27;Tax Identification Number&#x27;, &#x27;TIN&#x27;, &#x27;Numéro fiscal de référence&#x27;, &#x27;Numéro SPI&#x27;]</code> |
+| official_name | <code>Numéro fiscal de référence</code> |
+| parsable | <code>False</code> |
+| regexp | <code>^(?P&lt;body&gt;[0-3][0-9]{9})(?P&lt;checksum&gt;[0-9]{3})$</code> |
+
+Reference links recorded by this implementation (source quality varies):
+
+- <https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/tiers_declarants/spi/algorithme_spi.pdf>
+- <https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/france-tin.pdf>
+
+```python
+from idnumbers.nationalid.fra.tax_id import TaxIDNumber
+
+number = '0123456789211'
+assert TaxIDNumber.validate(number)
+```
