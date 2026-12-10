@@ -4,6 +4,14 @@ These changelog notes follow [Keep a Changelog](https://keepachangelog.com/en/1.
 
 Releases before 1.12.0 are listed on the [GitHub releases page](https://github.com/identique/idnumbers/releases).
 
+## Unreleased
+
+### Added
+
+- **FRA** individual TIN ([#254](https://github.com/identique/idnumbers/issues/254)): validate the 13-digit numéro
+  fiscal (SPI) via `FRA.TaxIDNumber` or `FRA.TIN.individual`, including its modulo 511 check key. `FRA.NationalID`
+  still uses INSEE.
+
 ## 1.24.0 (2026-11-13)
 
 ### Added
