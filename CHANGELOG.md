@@ -8,6 +8,9 @@ Releases before 1.12.0 are listed on the [GitHub releases page](https://github.c
 
 ### Added
 
+- **DEU** TIN namespace ([#262](https://github.com/identique/idnumbers/issues/262)): expose the existing `TaxID`
+  as `TIN.individual` and `TaxNumber` (13-digit ELSTER Steuernummer) as `TIN.entity`. The W-IdNr is not supported;
+  validation and the `NationalID` mapping are unchanged.
 - **FRA** individual TIN ([#254](https://github.com/identique/idnumbers/issues/254)): validate the 13-digit numéro
   fiscal (SPI) via `FRA.TaxIDNumber` or `FRA.TIN.individual`, including its modulo 511 check key. `FRA.NationalID`
   still uses INSEE.
