@@ -23,7 +23,7 @@ class ReleaseWorkflowRuntimeTest(unittest.TestCase):
 
     def test_supported_action_versions(self):
         expected = {
-            "bump_version.yml": ["actions/checkout@v7", "peter-evans/create-pull-request@v8.1.1"],
+            "bump_version.yml": ["actions/checkout@v7", "peter-evans/create-pull-request@v8.1.4"],
             "docs.yml": ["actions/checkout@v7", "actions/setup-python@v7"],
             "release_to_pypi.yml": [
                 "actions/checkout@v7",
