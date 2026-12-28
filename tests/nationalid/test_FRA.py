@@ -1,5 +1,6 @@
 from unittest import TestCase, main
 
+from idnumbers import get_country, get_validator, validate
 from idnumbers.nationalid.constant import Gender
 from idnumbers.nationalid import FRA
 
@@ -105,6 +106,46 @@ class TestFRAValidation(TestCase):
                 self.assertFalse(FRA.NationalID.validate(number))
                 self.assertIsNone(FRA.INSEE.parse(number))
                 self.assertIsNone(FRA.NationalID.parse(number))
+
+
+class TestFRATaxIDNumber(TestCase):
+    def test_valid_compact_spis(self):
+        # DGFiP's worked example, followed by synthetic values covering all leading digits
+        # and check keys with two, one, and zero leading zeros.
+        for number in ("3023217600053", "0123455565009", "1234567890066", "2345678901342", "0123455556000"):
+            with self.subTest(number=number):
+                self.assertTrue(FRA.TaxIDNumber.validate(number))
+                self.assertTrue(FRA.TaxIDNumber.checksum(number))
+
+    def test_rejects_invalid_spis(self):
+        for number in (
+            "3023217600054",  # wrong check key
+            "4123456789032",  # correct check key but forbidden leading digit
+            "302321760053",
+            "30232176000530",
+            "30 23 217 600 053",
+            "3023217600053\n",
+            "302321７600053",  # full-width digit at position seven
+            "302321A600053",
+            "",
+            None,
+            3023217600053,
+            b"3023217600053",
+        ):
+            with self.subTest(number=number):
+                self.assertFalse(FRA.TaxIDNumber.validate(number))
+                self.assertFalse(FRA.TaxIDNumber.checksum(number))
+
+    def test_tin_namespace_is_discovered_without_changing_the_primary_validator(self):
+        self.assertIs(FRA.TIN.individual, FRA.TaxIDNumber)
+        entry = get_country("FRA")
+        assert entry is not None
+        self.assertIn(FRA.TaxIDNumber, entry.id_types)
+        self.assertIs(entry.national_id, FRA.NationalID)
+        self.assertIs(get_validator("FR"), FRA.NationalID)
+        self.assertIs(FRA.NationalID.METADATA.alias_of, FRA.INSEE)
+        self.assertTrue(validate("FRA", FRA.INSEE.METADATA.example).is_valid)
+        self.assertFalse(validate("FRA", FRA.TaxIDNumber.METADATA.example).is_valid)
 
 
 if __name__ == "__main__":
