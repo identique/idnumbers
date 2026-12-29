@@ -4,6 +4,13 @@ These changelog notes follow [Keep a Changelog](https://keepachangelog.com/en/1.
 
 Releases before 1.12.0 are listed on the [GitHub releases page](https://github.com/identique/idnumbers/releases).
 
+## Unreleased
+
+### Other fixes
+
+- **Parity corpus** ([#718](https://github.com/identique/idnumbers/issues/718)): refresh the vendored Node corpus to
+  port commit `827f37e` (85 countries, 22,229 vectors). Tests and data only; library behavior is unchanged.
+
 ## 1.25.0 (2026-12-10)
 
 ### Added
