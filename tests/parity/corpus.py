@@ -37,7 +37,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 PORT_REPOSITORY = "identique/idnumbers-npm"
-PORT_COMMIT = "782680de876c807e2814cd1e5448c85f80c38a9b"
+PORT_COMMIT = "827f37e623e5600f948e6624511f11c7b4538b43"
 CORPUS_RELATIVE_PATH = "parity/corpus.json"
 
 CORPUS_PATH = Path(__file__).with_name("corpus.json")
